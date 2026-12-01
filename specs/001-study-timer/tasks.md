@@ -82,8 +82,8 @@
 **Goal**: Provide reactive `weeklySummary` and week navigation signals decoupled from UI rendering.  
 **Independent Test**: Verified in `src/app/services/summary.service.spec.ts` using `FakeClock` and controlled session logs covering multi-subject totals, Sunday 23:50 → Monday 00:25 boundary sessions, midnight crossings, empty weeks, and forward-navigation bounds.
 
-- [ ] T014 [US2] Write failing unit tests first for `SummaryService` (current Monday–Sunday week default, per-subject hour totals with case-insensitive grouping, midnight & Sunday-to-Monday start-time attribution, `previousWeek()` / `nextWeek()` / `goToCurrentWeek()`, `canGoNext` guard against future weeks, and `isEmpty: true` on weeks with zero sessions) in `src/app/services/summary.service.spec.ts`
-- [ ] T015 [US2] Implement `SummaryService` (`selectedWeekStartMs`, `canGoNext`, `weeklySummary`, `previousWeek()`, `nextWeek()`, `goToCurrentWeek()`) in `src/app/services/summary.service.ts` (make T014 pass)
+- [x] T014 [US2] Write failing unit tests first for `SummaryService` (current Monday–Sunday week default, per-subject hour totals with case-insensitive grouping, midnight & Sunday-to-Monday start-time attribution, `previousWeek()` / `nextWeek()` / `goToCurrentWeek()`, `canGoNext` guard against future weeks, and `isEmpty: true` on weeks with zero sessions) in `src/app/services/summary.service.spec.ts`
+- [x] T015 [US2] Implement `SummaryService` (`selectedWeekStartMs`, `canGoNext`, `weeklySummary`, `previousWeek()`, `nextWeek()`, `goToCurrentWeek()`) in `src/app/services/summary.service.ts` (make T014 pass)
 
 **Checkpoint**: All pure domain logic (`models`, `Clock`, `week-utils`, `StorageService`, `SessionService`, `SummaryService`) is complete and verified via `npx ng test --watch=false`.
 

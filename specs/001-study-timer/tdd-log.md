@@ -53,3 +53,31 @@ Command: `npx ng test --watch=false`
  Test Files  6 passed (6)
       Tests  43 passed (43)
 ```
+
+## T014 — RED
+
+Command: `npx ng test --watch=false`
+
+```text
+Application bundle generation failed.
+X [ERROR] Could not resolve "./summary.service"
+    src/app/services/summary.service.spec.ts:7:31
+X [ERROR] TS2307: Cannot find module './summary.service' or its corresponding type declarations.
+```
+
+## T015 — GREEN
+
+Command: `npx ng test --watch=false`
+
+```text
+ ✓  study-timer  src/app/core/clock.spec.ts (4 tests) 12ms
+ ✓  study-timer  src/app/core/models.spec.ts (7 tests) 12ms
+ ✓  study-timer  src/app/services/storage.service.spec.ts (6 tests) 43ms
+ ✓  study-timer  src/app/core/week-utils.spec.ts (10 tests) 14ms
+ ✓  study-timer  src/app/app.spec.ts (2 tests) 129ms
+ ✓  study-timer  src/app/services/summary.service.spec.ts (5 tests) 56ms
+ ✓  study-timer  src/app/services/session.service.spec.ts (14 tests) 83ms
+
+ Test Files  7 passed (7)
+      Tests  48 passed (48)
+```
