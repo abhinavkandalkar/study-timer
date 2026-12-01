@@ -171,3 +171,39 @@ Command: `npx ng test --watch=false`
  Test Files  10 passed (10)
       Tests  62 passed (62)
 ```
+
+## T022 — RED
+
+Command: `npx ng test --watch=false`
+
+```text
+ ❯  study-timer  src/app/app.config.spec.ts (2 tests | 2 failed)
+   × provides SystemClock for Clock and browser localStorage for STORAGE_BACKEND
+     ɵNotFound: NG0201: No provider found for `Clock`.
+   × allows SessionService and SummaryService to be instantiated from appConfig providers
+     ɵNotFound: NG0201: No provider found for `Clock`.
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  2 failed | 62 passed (64)
+```
+
+## T023 — GREEN
+
+Command: `npx ng test --watch=false`
+
+```text
+ ✓  study-timer  src/app/core/clock.spec.ts (4 tests) 11ms
+ ✓  study-timer  src/app/core/models.spec.ts (7 tests) 11ms
+ ✓  study-timer  src/app/core/week-utils.spec.ts (10 tests) 13ms
+ ✓  study-timer  src/app/services/storage.service.spec.ts (6 tests) 44ms
+ ✓  study-timer  src/app/services/summary.service.spec.ts (5 tests) 52ms
+ ✓  study-timer  src/app/app.config.spec.ts (2 tests) 26ms
+ ✓  study-timer  src/app/app.spec.ts (2 tests) 111ms
+ ✓  study-timer  src/app/services/session.service.spec.ts (14 tests) 81ms
+ ✓  study-timer  src/app/components/weekly-summary/weekly-summary.component.spec.ts (3 tests) 114ms
+ ✓  study-timer  src/app/components/recovery-banner/recovery-banner.component.spec.ts (5 tests) 115ms
+ ✓  study-timer  src/app/components/timer-panel/timer-panel.component.spec.ts (6 tests) 163ms
+
+ Test Files  11 passed (11)
+      Tests  64 passed (64)
+```
