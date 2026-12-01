@@ -1,6 +1,7 @@
 import { inject, Injectable, OnDestroy, signal } from '@angular/core';
 import { Clock } from '../core/clock';
 import {
+  ActiveSessionSnapshot,
   DEFAULT_SUBJECTS,
   MIN_SESSION_DURATION_MS,
   normalizeSubject,
@@ -14,6 +15,7 @@ import {
 import { StorageService } from './storage.service';
 
 const TICK_INTERVAL_MS = 1_000;
+const HEARTBEAT_INTERVAL_MS = 5_000;
 
 @Injectable({ providedIn: 'root' })
 export class SessionService implements OnDestroy {
@@ -24,6 +26,7 @@ export class SessionService implements OnDestroy {
   private readonly _activeSubject = signal<string | null>(null);
   private readonly _startTimeMs = signal<number | null>(null);
   private readonly _elapsedMs = signal<number>(0);
+  private readonly _pendingRecovery = signal<ActiveSessionSnapshot | null>(null);
   private readonly _sessions = signal<readonly StudySession[]>(this.loadSessions());
   private readonly _subjects = signal<readonly string[]>(this.loadSubjects());
   private readonly _feedback = signal<SessionFeedback | null>(null);
@@ -32,6 +35,7 @@ export class SessionService implements OnDestroy {
   readonly activeSubject = this._activeSubject.asReadonly();
   readonly startTimeMs = this._startTimeMs.asReadonly();
   readonly elapsedMs = this._elapsedMs.asReadonly();
+  readonly pendingRecovery = this._pendingRecovery.asReadonly();
   readonly sessions = this._sessions.asReadonly();
   readonly subjects = this._subjects.asReadonly();
   readonly feedback = this._feedback.asReadonly();
@@ -39,12 +43,27 @@ export class SessionService implements OnDestroy {
   private accumulatedBeforeRunMs = 0;
   private runSegmentStartMs: number | null = null;
   private tickTimerId: ReturnType<typeof setInterval> | null = null;
+  private heartbeatTimerId: ReturnType<typeof setInterval> | null = null;
+
+  constructor() {
+    const snapshot = this.loadActiveSnapshot();
+    if (snapshot) {
+      this._pendingRecovery.set(snapshot);
+      this._status.set('recovery-pending');
+      this._activeSubject.set(snapshot.subject);
+      this._startTimeMs.set(snapshot.startTimeMs);
+      this._elapsedMs.set(snapshot.accumulatedElapsedMs);
+    }
+  }
 
   start(rawSubject: string): boolean {
     if (this._status() !== 'idle') {
       this._feedback.set({
         type: 'error',
-        message: 'A study session is already active. Finish it before starting another.',
+        message:
+          this._status() === 'recovery-pending'
+            ? 'Resolve the unfinished session before starting a new one.'
+            : 'A study session is already active. Finish it before starting another.',
       });
       return false;
     }
@@ -58,18 +77,7 @@ export class SessionService implements OnDestroy {
       return false;
     }
 
-    const now = this.clock.now();
-    this.accumulatedBeforeRunMs = 0;
-    this.runSegmentStartMs = now;
-
-    this._activeSubject.set(subject);
-    this._startTimeMs.set(now);
-    this._elapsedMs.set(0);
-    this._status.set('running');
-    this._feedback.set(null);
-
-    this.registerSubject(subject);
-    this.startTickInterval();
+    this.beginRunningSegment(subject, this.clock.now(), 0);
     return true;
   }
 
@@ -82,14 +90,85 @@ export class SessionService implements OnDestroy {
     const subject = this._activeSubject() ?? '';
     const startTimeMs = this._startTimeMs() ?? this.clock.now();
 
-    this.stopTickInterval();
-    this.accumulatedBeforeRunMs = 0;
-    this.runSegmentStartMs = null;
+    return this.finalizeSession(subject, startTimeMs, durationMs);
+  }
 
-    this._status.set('idle');
-    this._activeSubject.set(null);
-    this._startTimeMs.set(null);
-    this._elapsedMs.set(0);
+  flushHeartbeat(): void {
+    if (this._status() !== 'running') {
+      return;
+    }
+    const subject = this._activeSubject();
+    const startTimeMs = this._startTimeMs();
+    if (!subject || startTimeMs === null) {
+      return;
+    }
+
+    const snapshot: ActiveSessionSnapshot = {
+      subject,
+      startTimeMs,
+      accumulatedElapsedMs: this.computeElapsedMs(),
+      lastActiveAtMs: this.clock.now(),
+    };
+    this.storage.setItem(STORAGE_KEYS.ACTIVE_SESSION, snapshot);
+  }
+
+  recoverSave(): StopResult {
+    const snapshot = this._pendingRecovery();
+    if (this._status() !== 'recovery-pending' || !snapshot) {
+      return { logged: false, durationMs: 0 };
+    }
+
+    return this.finalizeSession(snapshot.subject, snapshot.startTimeMs, snapshot.accumulatedElapsedMs);
+  }
+
+  recoverResume(): void {
+    const snapshot = this._pendingRecovery();
+    if (this._status() !== 'recovery-pending' || !snapshot) {
+      return;
+    }
+
+    this.beginRunningSegment(snapshot.subject, snapshot.startTimeMs, snapshot.accumulatedElapsedMs);
+  }
+
+  recoverDiscard(): void {
+    if (this._status() !== 'recovery-pending') {
+      return;
+    }
+
+    this.resetToIdle();
+    this._feedback.set(null);
+  }
+
+  clearFeedback(): void {
+    this._feedback.set(null);
+  }
+
+  ngOnDestroy(): void {
+    this.stopTimers();
+  }
+
+  private beginRunningSegment(
+    subject: string,
+    startTimeMs: number,
+    accumulatedElapsedMs: number,
+  ): void {
+    this.accumulatedBeforeRunMs = accumulatedElapsedMs;
+    this.runSegmentStartMs = this.clock.now();
+
+    this._pendingRecovery.set(null);
+    this._activeSubject.set(subject);
+    this._startTimeMs.set(startTimeMs);
+    this._elapsedMs.set(accumulatedElapsedMs);
+    this._status.set('running');
+    this._feedback.set(null);
+
+    this.registerSubject(subject);
+    this.flushHeartbeat();
+    this.startTimers();
+  }
+
+  private finalizeSession(subject: string, startTimeMs: number, durationMs: number): StopResult {
+    this.resetToIdle();
 
     if (durationMs < MIN_SESSION_DURATION_MS) {
       this._feedback.set({
@@ -98,6 +177,8 @@ export class SessionService implements OnDestroy {
       });
       return { logged: false, durationMs };
     }
+
+    this.registerSubject(subject);
 
     const session: StudySession = {
       id: this.createSessionId(startTimeMs),
@@ -118,12 +199,17 @@ export class SessionService implements OnDestroy {
     return { logged: true, session };
   }
 
-  clearFeedback(): void {
-    this._feedback.set(null);
-  }
+  private resetToIdle(): void {
+    this.stopTimers();
+    this.accumulatedBeforeRunMs = 0;
+    this.runSegmentStartMs = null;
 
-  ngOnDestroy(): void {
-    this.stopTickInterval();
+    this._pendingRecovery.set(null);
+    this._status.set('idle');
+    this._activeSubject.set(null);
+    this._startTimeMs.set(null);
+    this._elapsedMs.set(0);
+    this.storage.removeItem(STORAGE_KEYS.ACTIVE_SESSION);
   }
 
   private computeElapsedMs(): number {
@@ -133,18 +219,48 @@ export class SessionService implements OnDestroy {
     return Math.max(0, this.accumulatedBeforeRunMs + (this.clock.now() - this.runSegmentStartMs));
   }
 
-  private startTickInterval(): void {
-    this.stopTickInterval();
+  private startTimers(): void {
+    this.stopTimers();
     this.tickTimerId = setInterval(() => {
       this._elapsedMs.set(this.computeElapsedMs());
     }, TICK_INTERVAL_MS);
+    this.heartbeatTimerId = setInterval(() => {
+      this.flushHeartbeat();
+    }, HEARTBEAT_INTERVAL_MS);
   }
 
-  private stopTickInterval(): void {
+  private stopTimers(): void {
     if (this.tickTimerId !== null) {
       clearInterval(this.tickTimerId);
       this.tickTimerId = null;
     }
+    if (this.heartbeatTimerId !== null) {
+      clearInterval(this.heartbeatTimerId);
+      this.heartbeatTimerId = null;
+    }
+  }
+
+  private loadActiveSnapshot(): ActiveSessionSnapshot | null {
+    const raw = this.storage.getItem<unknown>(STORAGE_KEYS.ACTIVE_SESSION, null);
+    if (!raw || typeof raw !== 'object') {
+      return null;
+    }
+    const candidate = raw as Partial<ActiveSessionSnapshot>;
+    const subject = typeof candidate.subject === 'string' ? normalizeSubject(candidate.subject) : '';
+    if (
+      !subject ||
+      typeof candidate.startTimeMs !== 'number' ||
+      typeof candidate.accumulatedElapsedMs !== 'number' ||
+      typeof candidate.lastActiveAtMs !== 'number'
+    ) {
+      return null;
+    }
+    return {
+      subject,
+      startTimeMs: candidate.startTimeMs,
+      accumulatedElapsedMs: Math.max(0, candidate.accumulatedElapsedMs),
+      lastActiveAtMs: candidate.lastActiveAtMs,
+    };
   }
 
   private loadSessions(): StudySession[] {

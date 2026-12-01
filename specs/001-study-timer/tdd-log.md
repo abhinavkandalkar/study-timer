@@ -24,3 +24,32 @@ Command: `npx ng test --watch=false`
  Test Files  6 passed (6)
       Tests  37 passed (37)
 ```
+
+## T012 — RED
+
+Command: `npx ng test --watch=false`
+
+```text
+Application bundle generation failed.
+X [ERROR] TS2339: Property 'flushHeartbeat' does not exist on type 'SessionService'.
+X [ERROR] TS2339: Property 'pendingRecovery' does not exist on type 'SessionService'.
+X [ERROR] TS2339: Property 'recoverSave' does not exist on type 'SessionService'.
+X [ERROR] TS2339: Property 'recoverResume' does not exist on type 'SessionService'.
+X [ERROR] TS2339: Property 'recoverDiscard' does not exist on type 'SessionService'.
+```
+
+## T013 — GREEN
+
+Command: `npx ng test --watch=false`
+
+```text
+ ✓  study-timer  src/app/core/week-utils.spec.ts (10 tests) 13ms
+ ✓  study-timer  src/app/core/clock.spec.ts (4 tests) 10ms
+ ✓  study-timer  src/app/core/models.spec.ts (7 tests) 8ms
+ ✓  study-timer  src/app/services/storage.service.spec.ts (6 tests) 33ms
+ ✓  study-timer  src/app/app.spec.ts (2 tests) 94ms
+ ✓  study-timer  src/app/services/session.service.spec.ts (14 tests) 52ms
+
+ Test Files  6 passed (6)
+      Tests  43 passed (43)
+```

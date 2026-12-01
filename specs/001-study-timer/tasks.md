@@ -68,8 +68,8 @@
 **Goal**: Preserve partial elapsed time across unexpected/intentional app closure and allow Save, Resume (without counting closed downtime), or Discard upon reopen while blocking new sessions until resolved.  
 **Independent Test**: Verified in `src/app/services/session.service.spec.ts` by pre-populating an `ActiveSessionSnapshot` in storage or advancing heartbeat timers before re-instantiating `SessionService`.
 
-- [ ] T012 [US3] Write failing unit tests first for heartbeat persistence (`flushHeartbeat()`), `recovery-pending` detection on service boot, blocking `start()` while `recovery-pending`, `recoverSave()` (`>= 1 min` logged with original `startTimeMs` and last-active elapsed time; `< 1 min` not logged with notice), `recoverResume()` (continues from preserved elapsed time without counting closed downtime), and `recoverDiscard()` in `src/app/services/session.service.spec.ts`
-- [ ] T013 [US3] Implement periodic heartbeat, `flushHeartbeat()`, boot-time recovery detection, `pendingRecovery` signal, `recoverSave()`, `recoverResume()`, and `recoverDiscard()` in `src/app/services/session.service.ts` (make T012 pass)
+- [x] T012 [US3] Write failing unit tests first for heartbeat persistence (`flushHeartbeat()`), `recovery-pending` detection on service boot, blocking `start()` while `recovery-pending`, `recoverSave()` (`>= 1 min` logged with original `startTimeMs` and last-active elapsed time; `< 1 min` not logged with notice), `recoverResume()` (continues from preserved elapsed time without counting closed downtime), and `recoverDiscard()` in `src/app/services/session.service.spec.ts`
+- [x] T013 [US3] Implement periodic heartbeat, `flushHeartbeat()`, boot-time recovery detection, `pendingRecovery` signal, `recoverSave()`, `recoverResume()`, and `recoverDiscard()` in `src/app/services/session.service.ts` (make T012 pass)
 
 **Checkpoint**: `SessionService` fully satisfies US1 and US3 requirements in pure TypeScript tests without any UI dependencies.
 
