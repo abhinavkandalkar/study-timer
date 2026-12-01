@@ -94,6 +94,10 @@ export class SessionService implements OnDestroy {
   }
 
   flushHeartbeat(): void {
+    this.persistActiveSnapshot();
+  }
+
+  private persistActiveSnapshot(): void {
     if (this._status() !== 'running') {
       return;
     }
@@ -163,7 +167,7 @@ export class SessionService implements OnDestroy {
     this._feedback.set(null);
 
     this.registerSubject(subject);
-    this.flushHeartbeat();
+    this.persistActiveSnapshot();
     this.startTimers();
   }
 

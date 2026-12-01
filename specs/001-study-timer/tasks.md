@@ -112,8 +112,8 @@
 
 - [x] T022 [US1] Write failing DI provider tests first for `appConfig` resolving `Clock` (`SystemClock`) and `STORAGE_BACKEND` in `src/app/app.config.spec.ts`
 - [x] T023 [US1] Configure root providers for `Clock` (`SystemClock`) and `STORAGE_BACKEND` in `src/app/app.config.ts` (make T022 pass)
-- [ ] T024 [US1] Write failing integration tests first for root `App` component rendering `RecoveryBannerComponent`, `TimerPanelComponent`, and `WeeklySummaryComponent` together and flushing heartbeat on `visibilitychange` / `pagehide` / `beforeunload` in `src/app/app.spec.ts`
-- [ ] T025 [US1] Implement root `App` standalone component, layout template, global styles, and lifecycle heartbeat flush listeners in `src/app/app.ts`, `src/app/app.html`, `src/app/app.css`, and `src/styles.css` (make T024 pass)
+- [x] T024 [US1] Write failing integration tests first for root `App` component rendering `RecoveryBannerComponent`, `TimerPanelComponent`, and `WeeklySummaryComponent` together and flushing heartbeat on `visibilitychange` / `pagehide` / `beforeunload` in `src/app/app.spec.ts`
+- [x] T025 [US1] Implement root `App` standalone component, layout template, global styles, and lifecycle heartbeat flush listeners in `src/app/app.ts`, `src/app/app.html`, `src/app/app.css`, and `src/styles.css` (make T024 pass)
 
 **Checkpoint**: All user stories (US1, US2, US3) work end-to-end in the UI and pass component/integration tests.
 

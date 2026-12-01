@@ -207,3 +207,39 @@ Command: `npx ng test --watch=false`
  Test Files  11 passed (11)
       Tests  64 passed (64)
 ```
+
+## T024 — RED
+
+Command: `npx ng test --watch=false`
+
+```text
+ ❯  study-timer  src/app/app.spec.ts (4 tests | 4 failed)
+   × renders the Study Timer title, timer panel, and weekly summary without starter welcome text
+   × logs a completed session from TimerPanel into WeeklySummary
+   × flushes heartbeat snapshot on visibilitychange (hidden), pagehide, and beforeunload
+   × displays recovery banner on boot with unfinished session and updates summary when saved
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  4 failed | 62 passed (66)
+```
+
+## T025 — GREEN
+
+Command: `npx ng test --watch=false`
+
+```text
+ ✓  study-timer  src/app/components/recovery-banner/recovery-banner.component.spec.ts (5 tests) 212ms
+ ✓  study-timer  src/app/services/summary.service.spec.ts (5 tests) 70ms
+ ✓  study-timer  src/app/core/clock.spec.ts (4 tests) 14ms
+ ✓  study-timer  src/app/core/models.spec.ts (7 tests) 16ms
+ ✓  study-timer  src/app/services/storage.service.spec.ts (6 tests) 75ms
+ ✓  study-timer  src/app/core/week-utils.spec.ts (10 tests) 16ms
+ ✓  study-timer  src/app/services/session.service.spec.ts (14 tests) 137ms
+ ✓  study-timer  src/app/app.config.spec.ts (2 tests) 42ms
+ ✓  study-timer  src/app/components/timer-panel/timer-panel.component.spec.ts (6 tests) 251ms
+ ✓  study-timer  src/app/app.spec.ts (4 tests) 294ms
+ ✓  study-timer  src/app/components/weekly-summary/weekly-summary.component.spec.ts (3 tests) 160ms
+
+ Test Files  11 passed (11)
+      Tests  66 passed (66)
+```
