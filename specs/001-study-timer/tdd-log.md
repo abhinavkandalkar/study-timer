@@ -110,3 +110,33 @@ Command: `npx ng test --watch=false`
  Test Files  8 passed (8)
       Tests  54 passed (54)
 ```
+
+## T018 — RED
+
+Command: `npx ng test --watch=false`
+
+```text
+Application bundle generation failed.
+X [ERROR] Could not resolve "./weekly-summary.component"
+    src/app/components/weekly-summary/weekly-summary.component.spec.ts:6:39
+X [ERROR] TS2307: Cannot find module './weekly-summary.component' or its corresponding type declarations.
+```
+
+## T019 — GREEN
+
+Command: `npx ng test --watch=false`
+
+```text
+ ✓  study-timer  src/app/core/clock.spec.ts (4 tests) 11ms
+ ✓  study-timer  src/app/core/week-utils.spec.ts (10 tests) 11ms
+ ✓  study-timer  src/app/core/models.spec.ts (7 tests) 9ms
+ ✓  study-timer  src/app/services/storage.service.spec.ts (6 tests) 46ms
+ ✓  study-timer  src/app/services/session.service.spec.ts (14 tests) 89ms
+ ✓  study-timer  src/app/app.spec.ts (2 tests) 110ms
+ ✓  study-timer  src/app/services/summary.service.spec.ts (5 tests) 44ms
+ ✓  study-timer  src/app/components/timer-panel/timer-panel.component.spec.ts (6 tests) 153ms
+ ✓  study-timer  src/app/components/weekly-summary/weekly-summary.component.spec.ts (3 tests) 79ms
+
+ Test Files  9 passed (9)
+      Tests  57 passed (57)
+```

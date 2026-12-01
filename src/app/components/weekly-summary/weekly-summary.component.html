@@ -1,0 +1,71 @@
+<section class="summary-card" aria-labelledby="summary-heading">
+  <div class="summary-header">
+    <div>
+      <h2 id="summary-heading">Weekly Summary</h2>
+      <p class="week-range" data-testid="week-range-label">
+        {{ weekRangeLabel() }}
+        @if (summary().week.isCurrentWeek) {
+          <span class="current-badge">Current Week</span>
+        }
+      </p>
+    </div>
+
+    <div class="week-nav" role="group" aria-label="Week navigation">
+      <button
+        type="button"
+        class="nav-btn"
+        data-testid="prev-week-btn"
+        (click)="summaryService.previousWeek()"
+      >
+        Previous
+      </button>
+      <button
+        type="button"
+        class="nav-btn"
+        data-testid="current-week-btn"
+        [disabled]="!summaryService.canGoNext()"
+        (click)="summaryService.goToCurrentWeek()"
+      >
+        Current Week
+      </button>
+      <button
+        type="button"
+        class="nav-btn"
+        data-testid="next-week-btn"
+        [disabled]="!summaryService.canGoNext()"
+        (click)="summaryService.nextWeek()"
+      >
+        Next
+      </button>
+    </div>
+  </div>
+
+  @if (summary().isEmpty) {
+    <div class="empty-state" data-testid="empty-week-message">
+      No sessions yet for this week. Start a study session to see your hours here!
+    </div>
+  } @else {
+    <ul class="subject-list">
+      @for (item of summary().subjects; track item.subjectKey) {
+        <li class="subject-row" data-testid="subject-summary-row">
+          <div class="subject-info">
+            <span class="subject-name" data-testid="summary-subject-name">{{ item.subject }}</span>
+            <span class="session-count">
+              {{ item.sessionCount }} {{ item.sessionCount === 1 ? 'session' : 'sessions' }}
+            </span>
+          </div>
+          <span class="subject-hours" data-testid="summary-subject-hours">
+            {{ formatDurationHours(item.totalDurationMs) }}
+          </span>
+        </li>
+      }
+    </ul>
+
+    <div class="summary-footer">
+      <span>Weekly Total</span>
+      <strong data-testid="weekly-total-hours">
+        {{ formatDurationHours(summary().totalDurationMs) }}
+      </strong>
+    </div>
+  }
+</section>

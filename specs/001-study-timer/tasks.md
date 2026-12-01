@@ -100,8 +100,8 @@
 
 ### 5.2 Weekly Summary Component (`src/app/components/weekly-summary/`) — US2
 
-- [ ] T018 [P] [US2] Write failing component tests first for `WeeklySummaryComponent` (Monday–Sunday date range header, per-subject hours list, Previous/Next/Current week buttons with Next disabled on current week, and friendly `"no sessions yet"` message when empty) in `src/app/components/weekly-summary/weekly-summary.component.spec.ts`
-- [ ] T019 [US2] Implement `WeeklySummaryComponent` standalone component, template, and styles in `src/app/components/weekly-summary/weekly-summary.component.ts`, `src/app/components/weekly-summary/weekly-summary.component.html`, and `src/app/components/weekly-summary/weekly-summary.component.css` (make T018 pass)
+- [x] T018 [P] [US2] Write failing component tests first for `WeeklySummaryComponent` (Monday–Sunday date range header, per-subject hours list, Previous/Next/Current week buttons with Next disabled on current week, and friendly `"no sessions yet"` message when empty) in `src/app/components/weekly-summary/weekly-summary.component.spec.ts`
+- [x] T019 [US2] Implement `WeeklySummaryComponent` standalone component, template, and styles in `src/app/components/weekly-summary/weekly-summary.component.ts`, `src/app/components/weekly-summary/weekly-summary.component.html`, and `src/app/components/weekly-summary/weekly-summary.component.css` (make T018 pass)
 
 ### 5.3 Recovery Banner Component (`src/app/components/recovery-banner/`) — US3
 
