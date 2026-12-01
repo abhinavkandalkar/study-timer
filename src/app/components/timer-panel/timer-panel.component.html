@@ -1,0 +1,77 @@
+<section class="timer-card" aria-labelledby="timer-heading">
+  <div class="timer-header">
+    <h2 id="timer-heading">Study Session</h2>
+    @if (isRunning() && session.activeSubject()) {
+      <span class="active-badge" data-testid="active-subject">
+        Studying: {{ session.activeSubject() }}
+      </span>
+    }
+  </div>
+
+  <div class="clock-display" data-testid="clock-display" aria-live="off">
+    {{ formattedClock() }}
+  </div>
+
+  <div class="subject-section">
+    <label class="subject-label" for="subject-input">Subject</label>
+    <input
+      id="subject-input"
+      type="text"
+      class="subject-input"
+      aria-label="Subject"
+      placeholder="Pick or type a subject (e.g. Math, Physics)"
+      [value]="subjectInput()"
+      [disabled]="isLocked()"
+      (input)="onSubjectInput($event)"
+    />
+
+    <div class="subject-chips" role="group" aria-label="Quick subjects">
+      @for (subject of session.subjects(); track subject) {
+        <button
+          type="button"
+          class="chip"
+          data-testid="subject-chip"
+          [class.selected]="subjectInput().trim().toLowerCase() === subject.toLowerCase()"
+          [disabled]="isLocked()"
+          (click)="selectSubject(subject)"
+        >
+          {{ subject }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="controls">
+    <button
+      type="button"
+      class="btn btn-start"
+      data-testid="start-btn"
+      [disabled]="isLocked()"
+      (click)="onStart()"
+    >
+      Start
+    </button>
+    <button
+      type="button"
+      class="btn btn-stop"
+      data-testid="stop-btn"
+      [disabled]="!isRunning()"
+      (click)="onStop()"
+    >
+      Stop
+    </button>
+  </div>
+
+  @if (session.feedback(); as feedback) {
+    <p
+      class="feedback"
+      data-testid="timer-feedback"
+      [class.feedback-error]="feedback.type === 'error'"
+      [class.feedback-success]="feedback.type === 'success'"
+      [class.feedback-info]="feedback.type === 'info'"
+      [attr.role]="feedback.type === 'error' ? 'alert' : 'status'"
+    >
+      {{ feedback.message }}
+    </p>
+  }
+</section>

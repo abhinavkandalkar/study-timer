@@ -81,3 +81,32 @@ Command: `npx ng test --watch=false`
  Test Files  7 passed (7)
       Tests  48 passed (48)
 ```
+
+## T016 — RED
+
+Command: `npx ng test --watch=false`
+
+```text
+Application bundle generation failed.
+X [ERROR] Could not resolve "./timer-panel.component"
+    src/app/components/timer-panel/timer-panel.component.spec.ts:6:36
+X [ERROR] TS2307: Cannot find module './timer-panel.component' or its corresponding type declarations.
+```
+
+## T017 — GREEN
+
+Command: `npx ng test --watch=false`
+
+```text
+ ✓  study-timer  src/app/core/clock.spec.ts (4 tests) 7ms
+ ✓  study-timer  src/app/core/week-utils.spec.ts (10 tests) 8ms
+ ✓  study-timer  src/app/core/models.spec.ts (7 tests) 13ms
+ ✓  study-timer  src/app/services/storage.service.spec.ts (6 tests) 48ms
+ ✓  study-timer  src/app/services/summary.service.spec.ts (5 tests) 52ms
+ ✓  study-timer  src/app/app.spec.ts (2 tests) 110ms
+ ✓  study-timer  src/app/services/session.service.spec.ts (14 tests) 82ms
+ ✓  study-timer  src/app/components/timer-panel/timer-panel.component.spec.ts (6 tests) 162ms
+
+ Test Files  8 passed (8)
+      Tests  54 passed (54)
+```

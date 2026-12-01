@@ -95,8 +95,8 @@
 
 ### 5.1 Timer Panel Component (`src/app/components/timer-panel/`) — US1
 
-- [ ] T016 [P] [US1] Write failing component tests first for `TimerPanelComponent` (subject quick-pick & custom text input, blank-subject validation feedback, live `HH:MM:SS` running clock display, disabling Start / subject changes while running or recovery-pending, Stop button logging / `< 1 min` notice) in `src/app/components/timer-panel/timer-panel.component.spec.ts`
-- [ ] T017 [US1] Implement `TimerPanelComponent` standalone component, template, and styles in `src/app/components/timer-panel/timer-panel.component.ts`, `src/app/components/timer-panel/timer-panel.component.html`, and `src/app/components/timer-panel/timer-panel.component.css` (make T016 pass)
+- [x] T016 [P] [US1] Write failing component tests first for `TimerPanelComponent` (subject quick-pick & custom text input, blank-subject validation feedback, live `HH:MM:SS` running clock display, disabling Start / subject changes while running or recovery-pending, Stop button logging / `< 1 min` notice) in `src/app/components/timer-panel/timer-panel.component.spec.ts`
+- [x] T017 [US1] Implement `TimerPanelComponent` standalone component, template, and styles in `src/app/components/timer-panel/timer-panel.component.ts`, `src/app/components/timer-panel/timer-panel.component.html`, and `src/app/components/timer-panel/timer-panel.component.css` (make T016 pass)
 
 ### 5.2 Weekly Summary Component (`src/app/components/weekly-summary/`) — US2
 
