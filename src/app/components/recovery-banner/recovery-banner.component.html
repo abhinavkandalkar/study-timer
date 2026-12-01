@@ -1,0 +1,40 @@
+@if (session.pendingRecovery(); as pending) {
+  <aside class="recovery-banner" data-testid="recovery-banner" role="alert">
+    <div class="recovery-content">
+      <h2 class="recovery-title">Unfinished session found</h2>
+      <p class="recovery-details">
+        You were studying
+        <strong data-testid="recovery-subject">{{ pending.subject }}</strong>
+        (started <span data-testid="recovery-start-time">{{ formatStartTime(pending.startTimeMs) }}</span>,
+        recorded <strong class="recovery-duration" data-testid="recovery-duration">{{ formatElapsed(pending.accumulatedElapsedMs) }}</strong>).
+      </p>
+    </div>
+
+    <div class="recovery-actions">
+      <button
+        type="button"
+        class="btn btn-save"
+        data-testid="recovery-save-btn"
+        (click)="session.recoverSave()"
+      >
+        Save
+      </button>
+      <button
+        type="button"
+        class="btn btn-resume"
+        data-testid="recovery-resume-btn"
+        (click)="session.recoverResume()"
+      >
+        Resume
+      </button>
+      <button
+        type="button"
+        class="btn btn-discard"
+        data-testid="recovery-discard-btn"
+        (click)="session.recoverDiscard()"
+      >
+        Discard
+      </button>
+    </div>
+  </aside>
+}

@@ -105,8 +105,8 @@
 
 ### 5.3 Recovery Banner Component (`src/app/components/recovery-banner/`) — US3
 
-- [ ] T020 [P] [US3] Write failing component tests first for `RecoveryBannerComponent` (hidden when `pendingRecovery` is null; displays unfinished session subject, start time, and last-active elapsed duration when present; triggers `recoverSave()`, `recoverResume()`, and `recoverDiscard()` actions) in `src/app/components/recovery-banner/recovery-banner.component.spec.ts`
-- [ ] T021 [US3] Implement `RecoveryBannerComponent` standalone component, template, and styles in `src/app/components/recovery-banner/recovery-banner.component.ts`, `src/app/components/recovery-banner/recovery-banner.component.html`, and `src/app/components/recovery-banner/recovery-banner.component.css` (make T020 pass)
+- [x] T020 [P] [US3] Write failing component tests first for `RecoveryBannerComponent` (hidden when `pendingRecovery` is null; displays unfinished session subject, start time, and last-active elapsed duration when present; triggers `recoverSave()`, `recoverResume()`, and `recoverDiscard()` actions) in `src/app/components/recovery-banner/recovery-banner.component.spec.ts`
+- [x] T021 [US3] Implement `RecoveryBannerComponent` standalone component, template, and styles in `src/app/components/recovery-banner/recovery-banner.component.ts`, `src/app/components/recovery-banner/recovery-banner.component.html`, and `src/app/components/recovery-banner/recovery-banner.component.css` (make T020 pass)
 
 ### 5.4 Application DI Providers & Root Shell (`src/app/`) — US1, US2, US3
 

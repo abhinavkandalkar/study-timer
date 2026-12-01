@@ -140,3 +140,34 @@ Command: `npx ng test --watch=false`
  Test Files  9 passed (9)
       Tests  57 passed (57)
 ```
+
+## T020 — RED
+
+Command: `npx ng test --watch=false`
+
+```text
+Application bundle generation failed.
+X [ERROR] Could not resolve "./recovery-banner.component"
+    src/app/components/recovery-banner/recovery-banner.component.spec.ts:6:40
+X [ERROR] TS2307: Cannot find module './recovery-banner.component' or its corresponding type declarations.
+```
+
+## T021 — GREEN
+
+Command: `npx ng test --watch=false`
+
+```text
+ ✓  study-timer  src/app/core/week-utils.spec.ts (10 tests) 14ms
+ ✓  study-timer  src/app/core/clock.spec.ts (4 tests) 12ms
+ ✓  study-timer  src/app/core/models.spec.ts (7 tests) 12ms
+ ✓  study-timer  src/app/app.spec.ts (2 tests) 147ms
+ ✓  study-timer  src/app/services/storage.service.spec.ts (6 tests) 61ms
+ ✓  study-timer  src/app/services/summary.service.spec.ts (5 tests) 48ms
+ ✓  study-timer  src/app/services/session.service.spec.ts (14 tests) 95ms
+ ✓  study-timer  src/app/components/timer-panel/timer-panel.component.spec.ts (6 tests) 182ms
+ ✓  study-timer  src/app/components/weekly-summary/weekly-summary.component.spec.ts (3 tests) 125ms
+ ✓  study-timer  src/app/components/recovery-banner/recovery-banner.component.spec.ts (5 tests) 134ms
+
+ Test Files  10 passed (10)
+      Tests  62 passed (62)
+```
