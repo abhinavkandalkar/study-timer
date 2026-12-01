@@ -60,8 +60,8 @@
 **Goal**: Enforce non-empty subjects, single active session, 1-second elapsed clock tracking, and >= 60-second logging threshold.  
 **Independent Test**: Verified in `src/app/services/session.service.spec.ts` using `FakeClock`, Vitest fake timers, and an in-memory `STORAGE_BACKEND`.
 
-- [ ] T010 [US1] Write failing unit tests first for `SessionService` start/stop flows (reject blank/whitespace subject, block second concurrent session, track live `elapsedMs` with `FakeClock`, discard `< 60_000 ms` with notice, log `>= 60_000 ms` with `subject`, `subjectKey`, `startTimeMs`, `durationMs`, persist and deduplicate subjects case-insensitively) in `src/app/services/session.service.spec.ts`
-- [ ] T011 [US1] Implement `SessionService` core signals (`status`, `activeSubject`, `startTimeMs`, `elapsedMs`, `sessions`, `subjects`, `feedback`) and `start()`, `stop()`, `clearFeedback()`, `ngOnDestroy()` in `src/app/services/session.service.ts` (make T010 pass)
+- [x] T010 [US1] Write failing unit tests first for `SessionService` start/stop flows (reject blank/whitespace subject, block second concurrent session, track live `elapsedMs` with `FakeClock`, discard `< 60_000 ms` with notice, log `>= 60_000 ms` with `subject`, `subjectKey`, `startTimeMs`, `durationMs`, persist and deduplicate subjects case-insensitively) in `src/app/services/session.service.spec.ts`
+- [x] T011 [US1] Implement `SessionService` core signals (`status`, `activeSubject`, `startTimeMs`, `elapsedMs`, `sessions`, `subjects`, `feedback`) and `start()`, `stop()`, `clearFeedback()`, `ngOnDestroy()` in `src/app/services/session.service.ts` (make T010 pass)
 
 ### 3.2 Mid-Session Heartbeat & Save / Resume / Discard Recovery (US3)
 
