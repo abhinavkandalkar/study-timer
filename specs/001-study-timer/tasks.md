@@ -123,8 +123,8 @@
 
 **Purpose**: Cross-cutting visual polish, regression verification, production build check, and `quickstart.md` scenario validation.
 
-- [ ] T026 Write failing regression/edge-case test(s) if any uncovered edge case remains (e.g., rapid Start→Stop→Start across midnight + recovery persistence round-trip) in `src/app/app.spec.ts`, then verify full suite passes with `npx ng test --watch=false`
-- [ ] T027 Run production build verification (`npx ng build`) and execute manual validation checklist from `specs/001-study-timer/quickstart.md`
+- [x] T026 Write failing regression/edge-case test(s) if any uncovered edge case remains (e.g., rapid Start→Stop→Start across midnight + recovery persistence round-trip) in `src/app/app.spec.ts`, then verify full suite passes with `npx ng test --watch=false`
+- [x] T027 Run production build verification (`npx ng build`) and execute manual validation checklist from `specs/001-study-timer/quickstart.md`
 
 ---
 

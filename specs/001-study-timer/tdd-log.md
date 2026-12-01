@@ -243,3 +243,46 @@ Command: `npx ng test --watch=false`
  Test Files  11 passed (11)
       Tests  66 passed (66)
 ```
+
+## T026 — Edge-Case & Regression Audit
+
+Added two end-to-end integration tests in `src/app/app.spec.ts` covering:
+1. Resuming an interrupted session across the Sunday-to-Monday week boundary (`23:50` Sunday -> reopened `00:10` Monday) and verifying full attribution to the Sunday start week.
+2. Saving an under-1-minute unfinished session from the recovery banner followed by rapid Start → Stop (`< 1 min`) → Start (`>= 1 min`) with whitespace/casing variations.
+
+- Behavior was **already covered** in pure services; no production code changes were needed (first run caught a missing `fixture.detectChanges()` between Start and Stop clicks in the new test, corrected in `app.spec.ts`).
+- Result: `11` test files passed, `68` tests passed.
+
+## T027 — Final Test & Production Build Verification
+
+Command 1: `npx ng test --watch=false`
+
+```text
+ ✓  study-timer  src/app/app.config.spec.ts (2 tests) 25ms
+ ✓  study-timer  src/app/services/storage.service.spec.ts (6 tests) 31ms
+ ✓  study-timer  src/app/core/models.spec.ts (7 tests) 6ms
+ ✓  study-timer  src/app/core/clock.spec.ts (4 tests) 11ms
+ ✓  study-timer  src/app/services/session.service.spec.ts (14 tests) 78ms
+ ✓  study-timer  src/app/core/week-utils.spec.ts (10 tests) 9ms
+ ✓  study-timer  src/app/services/summary.service.spec.ts (5 tests) 54ms
+ ✓  study-timer  src/app/components/recovery-banner/recovery-banner.component.spec.ts (5 tests) 102ms
+ ✓  study-timer  src/app/components/timer-panel/timer-panel.component.spec.ts (6 tests) 146ms
+ ✓  study-timer  src/app/components/weekly-summary/weekly-summary.component.spec.ts (3 tests) 93ms
+ ✓  study-timer  src/app/app.spec.ts (6 tests) 143ms
+
+ Test Files  11 passed (11)
+      Tests  68 passed (68)
+```
+
+Command 2: `npx ng build`
+
+```text
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-V2OCFGB7.js    | main          | 138.81 kB |                40.36 kB
+styles-GCF66ZBY.css | styles        | 259 bytes |               259 bytes
+
+                    | Initial total | 139.07 kB |                40.62 kB
+
+Application bundle generation complete. [3.086 seconds]
+Output location: C:\Users\AbhinavKhandalkar\Downloads\Bolt\study-timer\dist\study-timer
+```

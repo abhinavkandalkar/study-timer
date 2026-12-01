@@ -175,4 +175,96 @@ describe('App (Study Timer shell & lifecycle integration)', () => {
       '0.50 hrs',
     );
   });
+
+  it('attributes a resumed session crossing the Sunday-to-Monday week boundary to the week it started', async () => {
+    // Started Sunday Dec 6, 2026 at 23:50 for 5 minutes (300_000 ms)
+    const sundayStartMs = new Date(2026, 11, 6, 23, 50, 0, 0).getTime();
+    const snapshot: ActiveSessionSnapshot = {
+      subject: 'Physics',
+      startTimeMs: sundayStartMs,
+      accumulatedElapsedMs: 300_000, // 5 mins
+      lastActiveAtMs: sundayStartMs + 300_000,
+    };
+    storage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(snapshot));
+
+    // Reopened Monday Dec 7, 2026 at 00:10 (new week!)
+    const mondayReopenMs = new Date(2026, 11, 7, 0, 10, 0, 0).getTime();
+    clock.setNow(mondayReopenMs);
+
+    const { fixture, el } = await createApp();
+
+    (el.querySelector('[data-testid="recovery-resume-btn"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    // Study 10 more minutes (total 15 mins = 0.25 hrs) without counting the 15-min closed gap
+    clock.advanceBy(600_000);
+    vi.advanceTimersByTime(600_000);
+    fixture.detectChanges();
+
+    (el.querySelector('[data-testid="stop-btn"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    // New week (Dec 7 - Dec 13) should still have no sessions
+    expect(el.querySelector('[data-testid="empty-week-message"]')?.textContent).toMatch(
+      /no sessions yet/i,
+    );
+
+    // Navigating to previous week (Nov 30 - Dec 6) shows full 0.25 hrs under Physics
+    (el.querySelector('[data-testid="prev-week-btn"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(el.querySelector('[data-testid="summary-subject-name"]')?.textContent?.trim()).toBe(
+      'Physics',
+    );
+    expect(el.querySelector('[data-testid="summary-subject-hours"]')?.textContent?.trim()).toBe(
+      '0.25 hrs',
+    );
+  });
+
+  it('handles saving an under-1-minute unfinished session and rapid Start-Stop-Start without corrupting logs', async () => {
+    const snapshot: ActiveSessionSnapshot = {
+      subject: 'Math',
+      startTimeMs: tuesdayNoonMs - 45_000,
+      accumulatedElapsedMs: 45_000, // < 1 min
+      lastActiveAtMs: tuesdayNoonMs,
+    };
+    storage.setItem(STORAGE_KEYS.ACTIVE_SESSION, JSON.stringify(snapshot));
+
+    const { fixture, el } = await createApp();
+
+    // Save < 1 min unfinished session -> not logged, shows notice
+    (el.querySelector('[data-testid="recovery-save-btn"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(el.querySelector('[data-testid="recovery-banner"]')).toBeNull();
+    expect(el.querySelector('[data-testid="timer-feedback"]')?.textContent).toMatch(/1 minute/i);
+    expect(el.querySelector('[data-testid="empty-week-message"]')).not.toBeNull();
+
+    // Rapid Start -> Stop (< 1 min) -> Start (>= 1 min) with case-variant subject
+    const input = el.querySelector('input[aria-label="Subject"]') as HTMLInputElement;
+    input.value = '  math ';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    (el.querySelector('[data-testid="start-btn"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    clock.advanceBy(20_000);
+    (el.querySelector('[data-testid="stop-btn"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(el.querySelector('[data-testid="empty-week-message"]')).not.toBeNull();
+
+    (el.querySelector('[data-testid="start-btn"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    clock.advanceBy(1_800_000); // 30 mins = 0.50 hrs
+    (el.querySelector('[data-testid="stop-btn"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    expect(el.querySelector('[data-testid="summary-subject-name"]')?.textContent?.trim()).toBe(
+      'math',
+    );
+    expect(el.querySelector('[data-testid="summary-subject-hours"]')?.textContent?.trim()).toBe(
+      '0.50 hrs',
+    );
+  });
 });
